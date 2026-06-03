@@ -1,8 +1,26 @@
-Weather API
+# 🌤️ Weather API
 
-Spring Boot ilə hazırlanmış Weather API layihəsi. Layihə PostgreSQL verilənlər bazasından şəhər üzrə hava məlumatlarını oxuyur və REST API vasitəsilə JSON formatında qaytarır.
+Spring Boot texnologiyası əsasında hazırlanmış REST API layihəsidir. Layihə PostgreSQL verilənlər bazasında saxlanılan hava məlumatlarını şəhər adına əsasən əldə edir və standart JSON formatında təqdim edir.
 
-Texnologiyalar
+API cari hava vəziyyəti, saatlıq proqnoz və həftəlik proqnoz məlumatlarını qaytarır. Layihə təmiz arxitektura prinsiplərinə uyğun şəkildə Controller, Service və Repository qatlarına bölünmüşdür.
+
+---
+
+## 🚀 Əsas İmkanlar
+
+* Şəhər adına görə hava məlumatlarının əldə edilməsi
+* Cari hava vəziyyətinin təqdim olunması
+* Saatlıq hava proqnozu
+* Həftəlik hava proqnozu
+* PostgreSQL verilənlər bazası inteqrasiyası
+* Standart JSON cavab strukturu
+* Environment dəyişənləri ilə konfiqurasiya
+* CORS dəstəyi
+* Laylı (Layered Architecture) quruluş
+
+---
+
+## 🛠 İstifadə Olunan Texnologiyalar
 
 * Java
 * Spring Boot
@@ -13,8 +31,11 @@ Texnologiyalar
 * Lombok
 * CORS
 
-Layihə strukturu
+---
 
+## 📂 Layihənin Strukturu
+
+```text
 weather
 ├── src
 │   └── main
@@ -32,69 +53,131 @@ weather
 ├── .gitignore
 ├── build.gradle
 └── README.md
+```
 
-Verilənlər bazası
+---
 
-Layihədə PostgreSQL istifadə olunur.
+## 🗄 Verilənlər Bazası
 
-Database adı:
+Layihədə PostgreSQL verilənlər bazasından istifadə olunur.
 
+### Verilənlər Bazasının Adı
+
+```text
 weather_db
+```
 
-İstifadə olunan cədvəllər:
+### İstifadə Olunan Cədvəllər
 
-cities
-current_weather
-daily_weather
-hourly_weather
+* cities
+* current_weather
+* daily_weather
+* hourly_weather
 
-.env faylı
+---
 
-Layihənin əsas qovluğunda .env faylı yaradılmalıdır.
+## ⚙️ Konfiqurasiya
 
+Layihənin əsas qovluğunda `.env` faylı yaradılmalıdır:
+
+```env
 DB_HOST=localhost
 DB_PORT=5432
 DB_NAME=weather_db
 DB_USER=postgres
 DB_PASSWORD=your_password
+```
 
-your_password yerinə PostgreSQL parolun yazılmalıdır.
+> Qeyd: `your_password` hissəsini PostgreSQL istifadəçi parolunuz ilə əvəz edin.
 
-.gitignore
+---
 
-.env faylı GitHub-a göndərilməməlidir. Buna görə .gitignore faylında bu qeyd olmalıdır:
+## 🔒 .gitignore
 
+Təhlükəsizlik baxımından `.env` faylı GitHub repozitoriyasına göndərilməməlidir.
+
+```gitignore
 .env
 build/
 .gradle/
 .idea/
 *.iml
+```
 
-application.properties
+---
 
+## 📋 application.properties
+
+```properties
 spring.application.name=weather
 server.port=8080
+
 spring.config.import=optional:file:.env[.properties]
+
 spring.datasource.url=jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}
 spring.datasource.username=${DB_USER}
 spring.datasource.password=${DB_PASSWORD}
 spring.datasource.driver-class-name=org.postgresql.Driver
+
 spring.jpa.hibernate.ddl-auto=none
 spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
+```
 
-API Endpoint
+---
 
-Şəhərə görə hava məlumatı
+## ▶️ Layihənin İşə Salınması
 
+### 1. Repozitoriyanı klonlayın
+
+```bash
+git clone <repository-url>
+cd weather
+```
+
+### 2. Tətbiqi işə salın
+
+Linux və macOS:
+
+```bash
+./gradlew bootRun
+```
+
+Windows:
+
+```bash
+gradlew bootRun
+```
+
+Server uğurla başladıqdan sonra tətbiq aşağıdakı ünvanda əlçatan olacaq:
+
+```text
+http://localhost:8080
+```
+
+---
+
+## 📡 API İstifadəsi
+
+### Şəhərə görə hava məlumatının əldə edilməsi
+
+**Sorğu**
+
+```http
 GET /api/weather?city=Dhaka
+```
 
-Tam URL:
+**Tam URL**
 
+```text
 http://localhost:8080/api/weather?city=Dhaka
+```
 
-Uğurlu response
+---
 
+## ✅ Uğurlu Cavab
+
+```json
 {
   "success": true,
   "message": "OK",
@@ -108,111 +191,101 @@ Uğurlu response
       "temperature": 16.00,
       "feels_like": 18.00,
       "wind_speed": 6.70,
-      "wind_direction": "N-E",
-      "pressure": 1013,
-      "humidity": 51,
-      "uv_index": 5.50,
-      "visibility_km": 4.00,
-      "visibility_condition": "Haze is affecting visibility",
-      "dew_point": 27.00,
-      "sunrise_time": "05:30:00",
-      "sunset_time": "18:45:00",
-      "weather_description": "Scattered Clouds",
-      "weather_icon": "03d",
-      "recorded_at": "2026-05-24T11:45:00"
-    },
-    "weekly_forecast": [
-      {
-        "day_name": "MON",
-        "temperature": 30.00,
-        "weather_description": "Scattered Clouds",
-        "weather_icon": "03d",
-        "forecast_date": "2026-05-24"
-      }
-    ],
-    "hourly": [
-      {
-        "hour_label": "10AM",
-        "wind_speed": 6.70,
-        "rain_probability": 20,
-        "rain_condition": "Sunny"
-      }
-    ]
+      "humidity": 51
+    }
   }
 }
+```
 
-Xəta response-ları
+---
 
-city parametri göndərilmədikdə
+## ❌ Xəta Cavabları
 
+### city parametri göndərilmədikdə
+
+**Sorğu**
+
+```http
 GET /api/weather
+```
+
+**Cavab**
+
+```json
 {
   "success": false,
   "message": "city parametri göndərilməyib",
   "data": null
 }
+```
 
-Status code:
+**Status Kodu**
 
+```text
 400 Bad Request
+```
 
-Şəhər bazada tapılmadıqda
+---
 
+### Şəhər bazada tapılmadıqda
+
+**Sorğu**
+
+```http
 GET /api/weather?city=Paris
+```
+
+**Cavab**
+
+```json
 {
   "success": false,
   "message": "Şəhər tapılmadı",
   "data": null
 }
+```
 
-Status code:
+**Status Kodu**
 
+```text
 404 Not Found
+```
 
-Layihəni işə salmaq
+---
 
-Terminalda layihə qovluğuna keç:
+## 🧪 Test Ssenariləri
 
-cd weather
+Layihə Postman vasitəsilə aşağıdakı sorğular əsasında yoxlanılmışdır:
 
-Gradle ilə run et:
-
-./gradlew bootRun
-
-Windows üçün:
-
-gradlew bootRun
-
-Server başladıqdan sonra bu URL test edilə bilər:
-
-http://localhost:8080/api/weather?city=Dhaka
-
-Postman testləri
-
-Aşağıdakı sorğular Postman ilə test edilib:
-
+```http
 GET http://localhost:8080/api/weather?city=Dhaka
 GET http://localhost:8080/api/weather?city=Baku
 GET http://localhost:8080/api/weather
 GET http://localhost:8080/api/weather?city=WrongCity
+```
 
-Gözlənilən statuslar:
+| Ssenari                        | Gözlənilən Nəticə |
+| ------------------------------ | ----------------- |
+| Mövcud şəhər (Dhaka)           | 200 OK            |
+| Mövcud şəhər (Baku)            | 200 OK            |
+| city parametri göndərilmədikdə | 400 Bad Request   |
+| Mövcud olmayan şəhər           | 404 Not Found     |
 
-Dhaka üçün: 200 OK
-Baku üçün: 200 OK
-city parametri olmadıqda: 400 Bad Request
-bazada olmayan şəhər üçün: 404 Not Found
+---
 
-GitHub
+## 🔮 Gələcək Təkmilləşdirmələr
 
-Layihədə .env faylı .gitignore daxilindədir və GitHub-a göndərilmir.
+* Swagger/OpenAPI sənədləşməsi
+* Docker dəstəyi
+* Redis Cache inteqrasiyası
+* Unit və Integration testləri
+* Xarici hava servisləri ilə inteqrasiya
+* API təhlükəsizliyi və autentifikasiya mexanizmləri
 
-Commit nümunələri:
+---
 
-git add .
-git commit -m "Add weather API project"
-git push -u origin master
+## 👩‍💻 Müəllif
 
-Müəllif
+**Aybəniz Əsgərxanova**
 
-Aybeniz Esgerkhanova
+Java Backend Developer
